@@ -1,0 +1,6 @@
+
+# Block access to the installer after setup
+<Files install.php>
+    Order allow,deny
+    Deny from all
+</Files>
