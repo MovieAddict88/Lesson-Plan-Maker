@@ -63,7 +63,7 @@ $conn->close();
     <div class="grid-item" onclick="toggleDropdown('dlp')">
         <h3>Detailed Lesson Plan (DLP)</h3>
         <p>A comprehensive, in-depth lesson plan format, often used for teaching demonstrations.</p>
-        <div id="dlp-dropdown" class="dropdown">
+        <div id="dlp-dropdown" class="dropdown" onclick="event.stopPropagation();">
             <select onchange="if(this.value) window.location.href=this.value;">
                 <option value="">Select AI Provider...</option>
                 <?php foreach ($api_keys as $key): ?>
@@ -78,7 +78,7 @@ $conn->close();
     <div class="grid-item" onclick="toggleDropdown('matatag')">
         <h3>DepEd MATATAG Format</h3>
         <p>The latest lesson plan format based on the MATATAG curriculum from the Department of Education.</p>
-        <div id="matatag-dropdown" class="dropdown">
+        <div id="matatag-dropdown" class="dropdown" onclick="event.stopPropagation();">
             <select onchange="if(this.value) window.location.href=this.value;">
                 <option value="">Select AI Provider...</option>
                  <?php foreach ($api_keys as $key): ?>
