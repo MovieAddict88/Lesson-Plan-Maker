@@ -91,6 +91,7 @@ $conn->close();
     <div class="sidebar">
         <h2>Admin</h2>
         <a href="../index.php">Public Page</a>
+        <a href="prompts.php">Prompt Management</a>
         <a href="logout.php">Logout</a>
     </div>
     <div class="content">
