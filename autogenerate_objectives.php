@@ -61,7 +61,8 @@ $post_fields = json_encode([
         ['role' => 'user', 'content' => $prompt_data['user']]
     ],
     'temperature' => 0.7,
-    'n' => 1,
+    'max_tokens' => 1024,
+    'stream' => false
 ]);
 
 // --- Make the API Call (cURL) ---

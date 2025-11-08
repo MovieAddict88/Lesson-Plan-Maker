@@ -39,12 +39,14 @@ if ($prompt_data === null) {
 // --- Prepare Data for AI API ---
 $api_url = 'https://api.openai.com/v1/chat/completions'; // Example for OpenAI
 $post_fields = json_encode([
-    'model' => 'gpt-3.5-turbo', // Or any other suitable model
+    'model' => 'gpt-3.5-turbo',
     'messages' => [
         ['role' => 'system', 'content' => $prompt_data['system']],
         ['role' => 'user', 'content' => $prompt_data['user']]
     ],
-    'temperature' => 0.7
+    'temperature' => 0.7,
+    'max_tokens' => 3000,
+    'stream' => false,
 ]);
 
 // --- Make the API Call (cURL) ---
