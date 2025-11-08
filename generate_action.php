@@ -18,7 +18,7 @@ if ($api_id === 0) {
     die("Error: No API provider selected.");
 }
 
-$stmt = $conn->prepare("SELECT api_key FROM api_keys WHERE id = ?");
+$stmt = $conn->prepare("SELECT api_key, api_url FROM api_keys WHERE id = ?");
 $stmt->bind_param("i", $api_id);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -27,6 +27,7 @@ if ($result->num_rows === 0) {
 }
 $api_key_row = $result->fetch_assoc();
 $api_key = $api_key_row['api_key'];
+$api_url = $api_key_row['api_url'];
 $stmt->close();
 $conn->close();
 
@@ -37,7 +38,6 @@ if ($prompt_data === null) {
 }
 
 // --- Prepare Data for AI API ---
-$api_url = 'https://api.openai.com/v1/chat/completions'; // Example for OpenAI
 $post_fields = json_encode([
     'model' => 'gpt-3.5-turbo',
     'messages' => [

@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS api_keys (
     id INT(11) AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     api_key VARCHAR(255) NOT NULL,
+    api_url VARCHAR(255) NOT NULL DEFAULT 'https://api.openai.com/v1/chat/completions',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );";
 
