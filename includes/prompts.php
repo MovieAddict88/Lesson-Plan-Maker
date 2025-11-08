@@ -43,6 +43,38 @@ function get_prompt($template_name, $data) {
                 4.  **IV. Assessment (Pagtataya):** (Evaluate student learning)
                 5.  **V. Assignment (Takdang-Aralin):** (Reinforce the concepts learned)
             "
+        ],
+
+        'generate_objectives' => [
+            'system' => 'You are an expert in creating educational content. Your task is to generate three specific, measurable, achievable, relevant, and time-bound (SMART) learning objectives based on the provided topic, grade level, and subject.',
+            'user' => "
+                Please generate exactly three learning objectives for the following:
+                - **Topic:** {topic}
+                - **Grade Level:** {grade_level}
+                - **Subject:** {subject}
+
+                Format the output as a numbered list. Each objective should start with "1.", "2.", and "3.". Do not include any introductory text, just the list.
+                For example:
+                1. Objective one.
+                2. Objective two.
+                3. Objective three.
+            "
+        ],
+
+        'generate_outcomes' => [
+            'system' => 'You are an expert in curriculum design, specializing in the MATATAG framework. Your task is to generate three clear learning outcomes based on the provided topic, grade level, and subject.',
+            'user' => "
+                Please generate exactly three learning outcomes for the following:
+                - **Topic:** {topic}
+                - **Grade Level:** {grade_level}
+                - **Subject:** {subject}
+
+                Format the output as a numbered list. Each outcome should start with "1.", "2.", and "3.". Do not include any introductory text, just the list.
+                 For example:
+                1. Outcome one.
+                2. Outcome two.
+                3. Outcome three.
+            "
         ]
     ];
 
