@@ -16,10 +16,16 @@ $feedback_type = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_key'])) {
     $name = trim($_POST['name']);
     $api_key = trim($_POST['api_key']);
+    $api_url = trim($_POST['api_url']);
 
     if (!empty($name) && !empty($api_key)) {
-        $stmt = $conn->prepare("INSERT INTO api_keys (name, api_key) VALUES (?, ?)");
-        $stmt->bind_param("ss", $name, $api_key);
+        // If URL is empty, use the default OpenAI URL
+        if (empty($api_url)) {
+            $api_url = 'https://api.openai.com/v1/chat/completions';
+        }
+
+        $stmt = $conn->prepare("INSERT INTO api_keys (name, api_key, api_url) VALUES (?, ?, ?)");
+        $stmt->bind_param("sss", $name, $api_key, $api_url);
         if ($stmt->execute()) {
             $feedback_message = 'API key added successfully!';
             $feedback_type = 'success';
@@ -52,7 +58,7 @@ if (isset($_GET['delete'])) {
 
 // --- Fetch all API keys ---
 $api_keys = [];
-$result = $conn->query("SELECT id, name, api_key, created_at FROM api_keys ORDER BY created_at DESC");
+$result = $conn->query("SELECT id, name, api_key, api_url, created_at FROM api_keys ORDER BY created_at DESC");
 if ($result) {
     while ($row = $result->fetch_assoc()) {
         $api_keys[] = $row;
@@ -110,6 +116,7 @@ $conn->close();
             <form action="index.php" method="POST">
                 <input type="text" name="name" placeholder="API Key Name (e.g., 'Primary AI')" required>
                 <input type="text" name="api_key" placeholder="Enter API Key" required>
+                <input type="text" name="api_url" placeholder="API URL (optional, defaults to OpenAI)">
                 <button type="submit" name="add_key">Add Key</button>
             </form>
 
@@ -118,6 +125,7 @@ $conn->close();
                     <tr>
                         <th>Name</th>
                         <th>API Key (Partial)</th>
+                        <th>API URL</th>
                         <th>Created At</th>
                         <th>Action</th>
                     </tr>
@@ -125,13 +133,14 @@ $conn->close();
                 <tbody>
                     <?php if (empty($api_keys)): ?>
                         <tr>
-                            <td colspan="4">No API keys found.</td>
+                            <td colspan="5">No API keys found.</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($api_keys as $key): ?>
                             <tr>
                                 <td><?php echo htmlspecialchars($key['name']); ?></td>
                                 <td><?php echo "..." . substr(htmlspecialchars($key['api_key']), -8); ?></td>
+                                <td><?php echo htmlspecialchars($key['api_url']); ?></td>
                                 <td><?php echo $key['created_at']; ?></td>
                                 <td>
                                     <a href="index.php?delete=<?php echo $key['id']; ?>" class="delete-btn" onclick="return confirm('Are you sure?')">Delete</a>
